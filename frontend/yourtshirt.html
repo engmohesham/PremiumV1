@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صمم تيشرتك - PREMIUM</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #CC5500; --dark: #1A1A1A; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Tajawal', sans-serif; }
+        body { background: #f9f9f9; padding: 80px 20px 40px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        .main-header { 
+            background: white; 
+            padding: 15px; 
+            position: fixed; 
+            top: 0; 
+            width: 100%; 
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1); 
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+        .logo { cursor: pointer; }
+        .logo span { font-size: 1.5rem; }
+        .main-nav { display: flex; align-items: center; }
+        .main-nav a { margin-left: 20px; text-decoration: none; color: var(--dark); }
+        
+        /* Cart Styles */
+        .cart-icon-container {
+            position: relative;
+            cursor: pointer;
+            margin-left: 20px;
+        }
+        
+        .cart-dropdown {
+            display: none;
+            position: fixed;
+            top: 70px;
+            left: 20px;
+            width: 350px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            z-index: 1000;
+            padding: 15px;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+        
+        .cart-dropdown h3 {
+            margin: 0 0 15px 0;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+            color: #333;
+        }
+        
+        .cart-item {
+            display: flex;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .cart-item img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-left: 10px;
+        }
+        
+        .cart-item-details {
+            flex-grow: 1;
+        }
+        
+        .cart-item-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .cart-item-info {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .cart-item-price {
+            font-weight: 600;
+            color: #CC5500;
+        }
+        
+        .remove-item {
+            background: none;
+            border: none;
+            color: #dc3545;
+            cursor: pointer;
+            font-size: 1.2rem;
+            margin-right: 10px;
+        }
+        
+        .cart-total {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+            font-weight: 600;
+            text-align: left;
+        }
+        
+        .checkout-btn {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            margin-top: 15px;
+            background: #CC5500;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #CC5500;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Rest of the existing styles */
+        h1 { text-align: center; margin: 20px 0; color: var(--dark); }
+        .form-group { background: white; padding: 20px; border-radius: 8px; margin-bottom: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        label { display: block; margin-bottom: 10px; font-weight: 500; }
+        .color-picker { width: 100%; height: 50px; border: none; margin: 10px 0; }
+        .color-code { text-align: center; font-family: monospace; background: #f0f0f0; padding: 5px; border-radius: 4px; }
+        .size-options, .radio-group { display: flex; gap: 10px; margin: 10px 0; flex-wrap: wrap; }
+        .size-option { padding: 8px 15px; border: 1px solid #ddd; border-radius: 4px; cursor: pointer; }
+        .size-option.selected, input[type="radio"]:checked + span { background: var(--primary); color: white; }
+        textarea, input[type="text"] { width: 100%; padding: 10px; margin: 5px 0; border: 1px solid #ddd; border-radius: 4px; }
+        .file-upload { margin: 10px 0; }
+        .file-upload-label { display: inline-block; padding: 8px 15px; background: #f0f0f0; border: 1px dashed #999; border-radius: 4px; cursor: pointer; }
+        .preview-image { max-width: 100px; max-height: 100px; margin-top: 10px; display: none; }
+        .btn { background: var(--primary); color: white; border: none; padding: 12px; width: 100%; border-radius: 4px; font-size: 16px; cursor: pointer; margin-top: 20px; }
+        .tshirt-preview { width: 100%; height: 300px; background: #f8f8f8; border: 1px solid #ddd; margin: 20px 0; position: relative; }
+        #tshirtBase { width: 100%; height: 100%; position: absolute; }
+        #tshirtDesign { max-width: 80%; max-height: 80%; position: absolute; display: none; }
+
+        /* Toast Notification */
+        #toast {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            border-radius: 5px;
+            padding: 16px;
+            position: fixed;
+            z-index: 2000;
+            left: 50%;
+            bottom: 30px;
+            transform: translateX(-50%);
+            font-size: 17px;
+        }
+        #toast.show {
+            visibility: visible;
+            animation: fadein 0.5s, fadeout 0.5s 2.5s;
+        }
+        @keyframes fadein { from { bottom: 0; opacity: 0; } to { bottom: 30px; opacity: 1; } }
+        @keyframes fadeout { from { bottom: 30px; opacity: 1; } to { bottom: 0; opacity: 0; } }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="logo" onclick="window.location.href='Index.html'">
+            <span style="color: #CC5500; -webkit-text-stroke: 1px #CC5500; -webkit-text-fill-color: white;">PREMIUM</span>
+        </div>
+        <nav class="main-nav">
+            <div class="cart-icon-container" onclick="toggleCart()">
+                <i class="fas fa-shopping-cart" style="font-size: 1.5rem;"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+            <a href="products.html">المنتجات</a>
+            <a href="Index.html">الرئيسية</a>
+        </nav>
+        
+        <!-- Cart Dropdown -->
+        <div id="cartDropdown" class="cart-dropdown">
+            <h3>سلة التسوق</h3>
+            <div id="cartItems">
+                <!-- Cart items will be added here dynamically -->
+            </div>
+            <div class="cart-total">
+                الإجمالي: <span id="cartTotal">0.00</span> L.E
+            </div>
+            <button class="checkout-btn" onclick="checkout()">إتمام الشراء</button>
+        </div>
+    </header>
+    
+    <div class="container">
+        <h1>صمم تيشرتك الخاصة</h1>
+        
+        <div class="tshirt-preview">
+            <div id="tshirtBase"></div>
+            <img id="tshirtDesign" alt="تصميم التيشرت">
+        </div>
+        
+        <form id="tshirtForm">
+            <div class="form-group">
+                <label>لون التيشرت</label>
+                <input type="color" id="tshirtColor" class="color-picker" oninput="updateTshirtColor()" value="#ffffff">
+                <div class="color-code" id="colorCode">#FFFFFF</div>
+            </div>
+            
+            <div class="form-group">
+                <label>المقاس (مطلوب)</label>
+                <div class="size-options">
+                    <span class="size-option" onclick="selectSize(this)">M</span>
+                    <span class="size-option" onclick="selectSize(this)">L</span>
+                    <span class="size-option" onclick="selectSize(this)">XL</span>
+                    <span class="size-option" onclick="selectSize(this)">XXL</span>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>الاستايل (مطلوب)</label>
+                <div class="radio-group">
+                    <label class="radio-option">
+                        <input type="radio" name="style" value="slim" required>
+                        <span>SLIM FIT</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="style" value="over" required>
+                        <span>OVER SIZE</span>
+                    </label>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>نوع التيشرت (مطلوب)</label>
+                <div class="radio-group">
+                    <label class="radio-option">
+                        <input type="radio" name="seasons" value="summer" required>
+                        <span>صيفي</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="seasons" value="winter" required>
+                        <span>شتوي</span>
+                    </label>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="designDetails">تفاصيل التصميم (مطلوب)</label>
+                <textarea id="designDetails" rows="4" required></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label>الصورة الأمامية (مطلوبة)</label>
+                <div class="file-upload">
+                    <label for="frontImage" class="file-upload-label">
+                        <i class="fas fa-upload"></i> اختر صورة
+                    </label>
+                    <input type="file" id="frontImage" accept="image/*" onchange="previewImage(this, 'front')" required>
+                    <img id="frontPreview" class="preview-image" alt="معاينة الصورة">
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>الصورة الخلفية (اختياري)</label>
+                <div class="file-upload">
+                    <label for="backImage" class="file-upload-label">
+                        <i class="fas fa-upload"></i> اختر صورة
+                    </label>
+                    <input type="file" id="backImage" accept="image/*" onchange="previewImage(this, 'back')">
+                    <img id="backPreview" class="preview-image" alt="معاينة الصورة">
+                </div>
+            </div>
+            
+            <button type="button" class="btn" onclick="addToCart()">
+                إضافة إلى السلة
+            </button>
+        </form>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast">تمت إضافة المنتج إلى السلة بنجاح</div>
+    
+    <!-- Include the external JavaScript file -->
+    <script src="js/custom-tshirt.js"></script>
+    
+    <script>
+        // This script is now moved to js/custom-tshirt.js
+    </script>
+</body>
+</html>

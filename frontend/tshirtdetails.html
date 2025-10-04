@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PREMIUM - تفاصيل المنتج</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #CC5500;
+            --dark-color: #1A1A1A;
+            --light-gray: #f5f5f5;
+            --border-color: #e0e0e0;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        body {
+            background: #fff;
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+        
+        .main-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: white;
+            background-color: #CC5500;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .logo:hover {
+            background-color: #b34a00;
+        }
+        
+        .logo span {
+            color: var(--primary-color);
+            -webkit-text-stroke: 1px var(--primary-color);
+            -webkit-text-fill-color: white;
+        }
+        
+        .main-nav {
+            display: flex;
+            gap: 1.5rem;
+        }
+        
+        .main-nav a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+        
+        .main-nav a.active {
+            color: var(--primary-color);
+        }
+        
+        .main-nav a.active:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            right: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--primary-color);
+        }
+        
+        .product-container {
+            max-width: 1200px;
+            margin: 100px auto 50px;
+            padding: 0 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+        
+        .product-gallery {
+            flex: 1;
+            min-width: 300px;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        
+        .product-image-container {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            border-radius: 10px;
+            background: #f9f9f9;
+        }
+        
+        .main-product-image {
+            width: 100%;
+            height: 500px;
+            object-fit: contain;
+            display: block;
+            transition: opacity 0.3s ease;
+            background: #fff;
+            padding: 20px;
+        }
+        
+        .image-label {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            z-index: 2;
+        }
+        
+        .thumbnail-container {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+            padding: 10px 0;
+            overflow-x: auto;
+            scrollbar-width: thin;
+            scrollbar-color: #CC5500 #f0f0f0;
+        }
+        
+        /* إخفاء شريط التمرير في المتصفحات المختلفة */
+        .thumbnail-container::-webkit-scrollbar {
+            height: 6px;
+        }
+        
+        .thumbnail-container::-webkit-scrollbar-track {
+            background: #f0f0f0;
+            border-radius: 3px;
+        }
+        
+        .thumbnail-container::-webkit-scrollbar-thumb {
+            background-color: #CC5500;
+            border-radius: 3px;
+        }
+        
+        .thumbnail-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 80px;
+        }
+        
+        .thumbnail {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 2px solid #e0e0e0;
+            transition: all 0.3s ease;
+            background: #fff;
+            padding: 5px;
+        }
+        
+        .thumbnail:hover, .thumbnail.active {
+            border-color: #CC5500;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(204, 85, 0, 0.2);
+        }
+        
+        .thumbnail.active {
+            border-width: 3px;
+        }
+        
+        .thumbnail-label {
+            font-size: 0.75rem;
+            margin-top: 6px;
+            color: #555;
+            font-weight: 500;
+            text-align: center;
+            transition: color 0.3s ease;
+        }
+        
+        .thumbnail-wrapper:hover .thumbnail-label {
+            color: #CC5500;
+        }
+        
+        /* تأثير التحميل للصورة الرئيسية */
+        @keyframes shimmer {
+            0% { background-position: -500px 0; }
+            100% { background-position: 500px 0; }
+        }
+        
+        .main-product-image.loading {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 1000px 100%;
+            animation: shimmer 2s infinite linear;
+        }
+        
+        .product-info {
+            flex: 1;
+            min-width: 300px;
+            padding: 20px;
+        }
+        
+        .product-title {
+            font-size: 2rem;
+            color: var(--dark-color);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .availability {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .availability span:first-child {
+            font-weight: 500;
+            margin-left: 10px;
+        }
+        
+        .in-stock {
+            color: #28a745;
+            font-weight: 600;
+        }
+        
+        .out-of-stock {
+            color: #dc3545;
+            font-weight: 600;
+        }
+        
+        .section-title {
+            font-size: 1.1rem;
+            margin: 20px 0 15px;
+            font-weight: 600;
+        }
+        
+        .size-options {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .size-option {
+            min-width: 50px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .size-option:hover, .size-option.selected {
+            border-color: var(--primary-color);
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .size-guide-btn {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            margin: 10px 0 20px;
+            display: inline-flex;
+            align-items: center;
+            transition: background-color 0.3s ease;
+        }
+        
+        .size-guide-btn:hover {
+            background-color: #218838;
+        }
+        
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            margin: 25px 0;
+        }
+        
+        .quantity-btn {
+            width: 35px;
+            height: 35px;
+            background: var(--light-gray);
+            border: 1px solid var(--border-color);
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .quantity-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .quantity-input {
+            width: 60px;
+            height: 35px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            border-left: none;
+            border-right: none;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+            flex: 2;
+        }
+        
+        .btn-secondary {
+            background: var(--light-gray);
+            color: var(--dark-color);
+            flex: 1;
+            border: 1px solid var(--border-color);
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .btn-primary:hover {
+            background: #b34a00;
+        }
+        
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+        
+        .price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin: 15px 0;
+        }
+        
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            overflow: auto;
+        }
+        
+        .modal-content {
+            background-color: #fefefe;
+            margin: 5% auto;
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 800px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+        }
+        
+        .close {
+            position: absolute;
+            left: 20px;
+            top: 15px;
+            color: #aaa;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .close:hover {
+            color: #000;
+        }
+        
+        .size-guide-img {
+            max-width: 100%;
+            height: auto;
+            margin-top: 15px;
+            border-radius: 5px;
+        }
+        
+        @media (max-width: 768px) {
+            .product-container {
+                margin-top: 80px;
+                padding: 0 15px;
+            }
+            
+            .main-product-image {
+                height: 400px;
+            }
+            
+            .product-title {
+                font-size: 1.6rem;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+            
+            .modal-content {
+                margin: 10% auto;
+                width: 95%;
+            }
+        }
+        
+        .cart-icon-container {
+            position: relative;
+            cursor: pointer;
+            margin-right: 20px;
+        }
+        
+        .cart-icon-container i {
+            font-size: 1.5rem;
+            color: var(--dark-color);
+            transition: color 0.3s ease;
+        }
+        
+        .cart-icon-container:hover i {
+            color: var(--primary-color);
+        }
+        
+        .cart-icon-container #cartCount {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+        
+        .cart-dropdown {
+            display: none;
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 15px;
+            width: 300px;
+            max-height: 400px;
+            overflow-y: auto;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+        
+        .cart-dropdown h3 {
+            margin: 0 0 15px 0;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .cart-item {
+            display: flex;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .cart-item img {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            margin-left: 10px;
+            border-radius: 4px;
+        }
+        
+        .cart-item-details {
+            flex: 1;
+        }
+        
+        .cart-item-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .cart-item-info {
+            font-size: 0.8rem;
+            color: #666;
+        }
+        
+        .cart-item-price {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        
+        .remove-item {
+            color: #dc3545;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-right: 10px;
+        }
+        
+        .empty-cart {
+            text-align: center;
+            color: #666;
+            padding: 20px 0;
+        }
+        
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            margin: 15px 0;
+            padding: 10px 0;
+            border-top: 1px solid var(--border-color);
+            font-weight: 600;
+        }
+        
+        @media (max-width: 768px) {
+            .cart-dropdown {
+                width: 90%;
+                right: 5%;
+            }
+        }
+
+        /* Toast Notification Styles */
+        .toast-notification {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: #28a745; /* Green for success */
+            color: white;
+            text-align: center;
+            border-radius: 5px;
+            padding: 16px;
+            position: fixed;
+            z-index: 2001; /* Higher than other elements */
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: 30px;
+            font-size: 1rem;
+            font-weight: 500;
+            opacity: 0;
+            transition: visibility 0s, opacity 0.5s, bottom 0.5s;
+        }
+
+        .toast-notification.show {
+            visibility: visible;
+            opacity: 1;
+            bottom: 50px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="main-header">
+        <div class="logo" onclick="window.location.href='Index.html'">
+            PREMIUM
+        </div>
+        <nav class="main-nav">
+            <a href="products.html" class="active">المنتجات</a>
+            <a href="Index.html">الرئيسية</a>
+            <div class="cart-icon-container">
+                <i class="fas fa-shopping-cart" onclick="toggleCart()"></i>
+                <span id="cartCount">0</span>
+            </div>
+        </nav>
+    </header>
+
+    <div class="product-container">
+        <div class="product-gallery">
+            <div class="product-image-container">
+                <img id="mainImage" src="" alt="صورة المنتج" class="main-product-image loading">
+                <div id="imageLabel" class="image-label">جاري التحميل...</div>
+            </div>
+            
+            <div class="thumbnail-container">
+                <div class="thumbnail-wrapper" onclick="changeImage(this, 0)">
+                    <img src="img/products/1_main.jpg" alt="منظر أمامي" class="thumbnail active" loading="lazy">
+                    <div class="thumbnail-label">أمامي</div>
+                </div>
+                <div class="thumbnail-wrapper" onclick="changeImage(this, 1)">
+                    <img src="img/products/1_back.jpg" alt="منظر خلفي" class="thumbnail" loading="lazy">
+                    <div class="thumbnail-label">خلفي</div>
+                </div>
+                <div class="thumbnail-wrapper" onclick="changeImage(this, 2)">
+                    <img src="img/products/1_side.jpg" alt="منظر جانبي" class="thumbnail" loading="lazy">
+                    <div class="thumbnail-label">جانبي</div>
+                </div>
+                <div class="thumbnail-wrapper" onclick="changeImage(this, 3)">
+                    <img src="img/products/1_material.jpg" alt="تفاصيل الخامة" class="thumbnail" loading="lazy">
+                    <div class="thumbnail-label">الخامة</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="product-info">
+            <h1 id="productTitle" class="product-title">تيشرت بولو</h1>
+            <div class="price" id="productPrice">299 ج.م</div>
+            
+            <div class="availability">
+                <span class="in-stock" id="stockStatus">نعم</span>
+                <span>:متوفر</span>
+            </div>
+            
+            <h3 class="section-title">اختر المقاس</h3>
+            <div class="size-options">
+                <div class="size-option" onclick="selectSize(this)">S</div>
+                <div class="size-option selected" onclick="selectSize(this)">M</div>
+                <div class="size-option" onclick="selectSize(this)">L</div>
+                <div class="size-option" onclick="selectSize(this)">XL</div>
+                <div class="size-option" onclick="selectSize(this)">XXL</div>
+            </div>
+            
+            <!-- Size Guide Button -->
+            <button class="size-guide-btn" onclick="openSizeGuide()">
+                <i class="fas fa-ruler" style="margin-left: 8px;"></i>
+                دليل المقاسات
+            </button>
+            
+            <h3 class="section-title">الكمية</h3>
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(-1)" id="decreaseBtn">-</button>
+                <input type="number" id="quantity" class="quantity-input" value="1" min="1" max="15" readonly>
+                <button class="quantity-btn" onclick="changeQuantity(1)" id="increaseBtn">+</button>
+            </div>
+            
+            <div class="action-buttons">
+                <button class="btn btn-primary" onclick="addToCart()">
+                    <i class="fas fa-shopping-cart" style="margin-left: 8px;"></i>
+                    اضف الي العربة
+                </button>
+                <button class="btn btn-secondary" onclick="viewMore()">
+                    <i class="fas fa-eye" style="margin-left: 8px;"></i>
+                    رؤية المزيد
+                </button>
+            </div>
+            
+            <div class="product-description" style="margin-top: 30px; line-height: 1.8;">
+                <h3 class="section-title">تفاصيل المنتج</h3>
+                <p>تيشرت عالي الجودة مصنوع من قماش قطن 100%، مريح للارتداء ومناسب لجميع المناسبات. تصميم أنيق وعصري يلبي أحدث صيحات الموضة.</p>
+                <ul style="margin-top: 15px; padding-right: 20px;">
+                    <li style="margin-bottom: 8px;">✓ قماش قطن 100%</li>
+                    <li style="margin-bottom: 8px;">✓ خياطة عالية الجودة</li>
+                    <li style="margin-bottom: 8px;">✓ مناسب للغسيل الآلي</li>
+                    <li>✓ متوفر بعدة ألوان وأحجام</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Size Guide Modal -->
+    <div id="sizeGuideModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeSizeGuide()">&times;</span>
+            <h2>دليل المقاسات</h2>
+            <img src="img/Size Guide.png" alt="دليل المقاسات" class="size-guide-img">
+        </div>
+    </div>
+
+    <!-- Cart Dropdown -->
+    <div id="cartDropdown" class="cart-dropdown">
+        <h3>سلة التسوق</h3>
+        <div id="cartItems">
+            <!-- Cart items will be dynamically added here -->
+            <p class="empty-cart">سلة التسوق فارغة</p>
+        </div>
+        <div class="cart-total">
+            <span>المجموع: </span>
+            <span id="cartTotal">0 L.E</span>
+        </div>
+        <button class="btn btn-primary" onclick="checkout()">إتمام الشراء</button>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toastNotification" class="toast-notification">تمت إضافة المنتج إلى العربة بنجاح!</div>
+
+    <!-- إضافة ملف JavaScript للسلة -->
+    <script src="js/cart.js"></script>
+    
+    <script>
+        // Get product details from URL parameters
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const productDataString = urlParams.get('data');
+            
+            let product;
+            
+            if (productDataString) {
+                try {
+                    // Decode the base64 string and parse the JSON
+                    const decodedData = JSON.parse(decodeURIComponent(escape(atob(productDataString))));
+                    
+                    // Generate image URLs based on product ID
+                    const imageBaseUrl = 'img/products/';
+                    let productNumber = '1'; // Default product number
+                    
+                    // Extract number from ID if available (format: 'summer-1' or '1')
+                    if (decodedData.id) {
+                        const idParts = decodedData.id.toString().split('-');
+                        productNumber = idParts.length > 1 ? idParts[1] : idParts[0];
+                    }
+                    
+                    // Create product object with default values
+                    product = {
+                        id: decodedData.id || '1',
+                        name: decodedData.name || 'منتج',
+                        price: decodedData.price || 0,
+                        description: decodedData.description || 'لا يوجد وصف متوفر',
+                        images: [
+                            { 
+                                url: `${imageBaseUrl}${productNumber}_main.jpg`,
+                                alt: `صورة أمامية - ${decodedData.name || 'المنتج'}`,
+                                label: 'منظر أمامي'
+                            },
+                            { 
+                                url: `${imageBaseUrl}${productNumber}_back.jpg`,
+                                alt: `صورة خلفية - ${decodedData.name || 'المنتج'}`,
+                                label: 'منظر خلفي'
+                            },
+                            { 
+                                url: `${imageBaseUrl}${productNumber}_side.jpg`,
+                                alt: `صورة جانبية - ${decodedData.name || 'المنتج'}`,
+                                label: 'منظر جانبي'
+                            },
+                            { 
+                                url: `${imageBaseUrl}${productNumber}_material.jpg`,
+                                alt: `تفاصيل الخامة - ${decodedData.name || 'المنتج'}`,
+                                label: 'تفاصيل الخامة'
+                            }
+                        ],
+                        type: decodedData.type || '',
+                        collection: decodedData.collection || 'regular',
+                        available: true
+                    };
+                    
+                    // Set Arabic page direction and language
+                    document.documentElement.dir = 'rtl';
+                    document.documentElement.lang = 'ar';
+                    
+                } catch (e) {
+                    console.error('Error parsing product data:', e);
+                    product = getDefaultProduct();
+                }
+            } else {
+                // If no data parameter, try to get product by ID (backward compatibility)
+                const productId = urlParams.get('id');
+                if (productId) {
+                    // This is a fallback for old links
+                    product = getDefaultProduct();
+                    product.id = productId;
+                    
+                    // Try to find product in the products array if available
+                    if (window.products && Array.isArray(window.products)) {
+                        const foundProduct = window.products.find(p => p.id == productId);
+                        if (foundProduct) {
+                            product.name = foundProduct.name || product.name;
+                            product.price = foundProduct.price || product.price;
+                            product.description = foundProduct.description || product.description;
+                        }
+                    }
+                } else {
+                    product = getDefaultProduct();
+                }
+            }
+            
+            // Update the product details on the page
+            updateProductDetails(product);
+            
+            // Initialize the first image
+            if (product.images && product.images.length > 0) {
+                const mainImage = document.getElementById('mainImage');
+                const imageLabel = document.getElementById('imageLabel');
+                
+                if (mainImage) {
+                    mainImage.src = product.images[0].url;
+                    mainImage.alt = product.images[0].alt;
+                }
+                
+                if (imageLabel) {
+                    imageLabel.textContent = product.images[0].label;
+                }
+                
+                // Update thumbnails
+                const thumbnailsContainer = document.querySelector('.thumbnail-container');
+                if (thumbnailsContainer) {
+                    thumbnailsContainer.innerHTML = ''; // Clear existing thumbnails
+                    
+                    product.images.forEach((img, index) => {
+                        const thumbnailWrapper = document.createElement('div');
+                        thumbnailWrapper.className = 'thumbnail-wrapper';
+                        
+                        const thumbnail = document.createElement('img');
+                        thumbnail.src = img.url;
+                        thumbnail.alt = img.alt;
+                        thumbnail.className = 'thumbnail' + (index === 0 ? ' active' : '');
+                        thumbnail.dataset.index = index;
+                        thumbnail.onclick = function() {
+                            changeImage(this, index);
+                        };
+                        
+                        const label = document.createElement('div');
+                        label.className = 'thumbnail-label';
+                        label.textContent = img.label;
+                        
+                        thumbnailWrapper.appendChild(thumbnail);
+                        thumbnailWrapper.appendChild(label);
+                        thumbnailsContainer.appendChild(thumbnailWrapper);
+                    });
+                }
+            }
+            
+            // Load and initialize carts
+            loadCarts();
+        });
+        
+        function getDefaultProduct() {
+            return {
+                id: 'default',
+                name: 'منتج',
+                price: 0,
+                description: 'تفاصيل المنتج غير متوفرة',
+                images: ['img/default.jpg'],
+                type: '',
+                collection: 'summer',
+                available: false
+            };
+        }
+        
+        function updateProductDetails(product) {
+            // Update the product title
+            const titleElement = document.querySelector('.product-title');
+            if (titleElement) {
+                titleElement.textContent = product.name;
+            }
+            
+            // Update the product price
+            const priceElement = document.querySelector('.product-price');
+            if (priceElement) {
+                priceElement.textContent = `${product.price} ج.م`;
+            }
+            
+            // Update the product description
+            const descriptionElement = document.querySelector('.product-description');
+            if (descriptionElement) {
+                descriptionElement.textContent = product.description;
+            }
+            
+            // Update availability
+            const stockStatus = document.getElementById('stockStatus');
+            if (stockStatus) {
+                stockStatus.textContent = product.available ? 'متوفر' : 'غير متوفر';
+                stockStatus.className = product.available ? 'in-stock' : 'out-of-stock';
+            }
+            
+            // Update the page title
+            document.title = `PREMIUM - ${product.name}`;
+        }
+        
+        function changeImage(thumbnailWrapper, index) {
+            // Remove active class from all thumbnails
+            document.querySelectorAll('.thumbnail').forEach(thumb => {
+                thumb.classList.remove('active');
+            });
+            
+            // Add active class to clicked thumbnail
+            const thumbnail = thumbnailWrapper.querySelector('.thumbnail');
+            thumbnail.classList.add('active');
+            
+            // Get product images and labels
+            const productImages = [
+                'img/products/1_main.jpg',
+                'img/products/1_back.jpg',
+                'img/products/1_side.jpg',
+                'img/products/1_material.jpg'
+            ];
+            
+            const imageLabels = [
+                'منظر أمامي',
+                'منظر خلفي',
+                'منظر جانبي',
+                'تفاصيل الخامة'
+            ];
+            
+            // Update main image and label
+            const mainImage = document.getElementById('mainImage');
+            const imageLabel = document.getElementById('imageLabel');
+            
+            mainImage.style.opacity = 0;
+            
+            setTimeout(() => {
+                mainImage.src = productImages[index];
+                mainImage.alt = thumbnail.alt;
+                imageLabel.textContent = imageLabels[index];
+                
+                // Fade in the new image
+                mainImage.style.opacity = 1;
+            }, 150);
+        }
+        
+        function selectSize(element) {
+            // Remove selected class from all size options
+            document.querySelectorAll('.size-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            
+            // Add selected class to clicked size
+            element.classList.add('selected');
+        }
+        
+        function changeQuantity(change) {
+            const quantityInput = document.getElementById('quantity');
+            let newValue = parseInt(quantityInput.value) + change;
+            
+            // Ensure quantity stays within 1-15 range
+            if (newValue < 1) newValue = 1;
+            if (newValue > 15) newValue = 15;
+            
+            quantityInput.value = newValue;
+            
+            // Disable buttons at limits
+            document.getElementById('decreaseBtn').disabled = (newValue <= 1);
+            document.getElementById('increaseBtn').disabled = (newValue >= 15);
+        }
+        
+        function addToCart() {
+            const product = {
+                id: new Date().getTime(), // Unique ID for each cart item
+                name: document.getElementById('productTitle').textContent,
+                price: parseFloat(document.querySelector('.price').textContent.replace(/[^0-9.]/g, '')),
+                image: document.getElementById('mainImage').src,
+                type: 'product-detail',
+                size: document.querySelector('.size-option.selected')?.textContent.trim() || 'M',
+                color: document.querySelector('.color-option.selected')?.getAttribute('data-color') || 'أسود',
+                quantity: parseInt(document.getElementById('quantity').value) || 1
+            };
+            
+            // Call the function from cart.js
+            window.addToCart(product);
+            
+            // Show success message
+            showToast();
+        }
+        
+        function showToast() {
+            const toast = document.getElementById('toastNotification');
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000); // Hide after 3 seconds
+        }
+        
+        function viewMore() {
+            // Navigate back to the previous page
+            window.history.back();
+        }
+        
+        function openSizeGuide() {
+            document.getElementById('sizeGuideModal').style.display = 'block';
+        }
+        
+        function closeSizeGuide() {
+            document.getElementById('sizeGuideModal').style.display = 'none';
+        }
+        
+        // Close modal when clicking outside the content
+        window.onclick = function(event) {
+            const modal = document.getElementById('sizeGuideModal');
+            if (event.target == modal) {
+                closeSizeGuide();
+            }
+        }
+        
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeSizeGuide();
+            }
+        });
+        
+        // --- UNIFIED CART LOGIC ---
+        let tshirtDetailsCart = [];
+        let customOrderCart = [];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            loadCarts();
+            updateCartCount();
+            updateCartUI();
+        });
+
+        function loadCarts() {
+            const savedTshirtDetailsCart = localStorage.getItem('tshirtDetailsCart');
+            tshirtDetailsCart = savedTshirtDetailsCart ? JSON.parse(savedTshirtDetailsCart) : [];
+
+            const savedCustomOrderCart = localStorage.getItem('customOrderCart');
+            customOrderCart = savedCustomOrderCart ? JSON.parse(savedCustomOrderCart) : [];
+        }
+
+        // Toggle cart dropdown
+        function toggleCart() {
+            const cartDropdown = document.getElementById('cartDropdown');
+            if (cartDropdown.style.display === 'block') {
+                cartDropdown.style.display = 'none';
+            } else {
+                cartDropdown.style.display = 'block';
+                updateCartUI();
+            }
+        }
+        
+        // Update cart count in header
+        function updateCartCount() {
+            const combinedCart = [...tshirtDetailsCart, ...customOrderCart];
+            const totalItems = combinedCart.reduce((total, item) => total + item.quantity, 0);
+            document.getElementById('cartCount').textContent = totalItems;
+        }
+        
+        // Update cart UI
+        function updateCartUI() {
+            const cartItemsContainer = document.getElementById('cartItems');
+            const cartCount = document.getElementById('cartCount');
+            const cartTotal = document.getElementById('cartTotal');
+            
+            if (!cartItemsContainer) return;
+            
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '<p class="empty-cart" style="text-align: center; color: #666;">سلة التسوق فارغة</p>';
+                if (cartCount) cartCount.textContent = '0';
+                if (cartCount) cartCount.style.display = 'none';
+                if (cartTotal) cartTotal.textContent = '0.00 L.E';
+                return;
+            }
+            
+            let itemsHTML = '';
+            let total = 0;
+            
+            cart.forEach((item, index) => {
+                const itemTotal = (item.price || 0) * (item.quantity || 1);
+                total += itemTotal;
+                
+                itemsHTML += `
+                    <div class="cart-item" style="display: flex; align-items: center; padding: 10px 0; border-bottom: 1px solid #eee;">
+                        <img src="${item.image || 'assets/images/placeholder.jpg'}" 
+                             alt="${item.name}" 
+                             style="width: 60px; height: 60px; object-fit: cover; border-radius: 4px; margin-left: 10px;"
+                             onerror="this.onerror=null;this.src='assets/images/placeholder.jpg'">
+                        <div class="cart-item-details" style="flex-grow: 1;">
+                            <div class="cart-item-title" style="font-weight: 600; margin-bottom: 5px;">${item.name || 'منتج'}</div>
+                            <div class="cart-item-info" style="font-size: 0.9rem; color: #666;">
+                                ${item.size ? `المقاس: ${item.size} | ` : ''}
+                                ${item.color ? `اللون: ${item.color} | ` : ''}
+                                الكمية: 
+                                <input type="number" 
+                                       min="1" 
+                                       value="${item.quantity || 1}" 
+                                       onchange="updateQuantity(${index}, parseInt(this.value))"
+                                       style="width: 50px; text-align: center; padding: 2px;">
+                            </div>
+                            <div class="cart-item-price" style="font-weight: 600; color: #2c3e50; margin-top: 5px;">${itemTotal.toFixed(2)} L.E</div>
+                        </div>
+                        <button class="remove-item" onclick="removeFromCart(${index})" style="background: none; border: none; color: #dc3545; cursor: pointer; font-size: 1.2rem; margin-right: 10px;">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                `;
+            });
+            
+            cartItemsContainer.innerHTML = itemsHTML;
+            if (cartCount) {
+                const totalItems = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+                cartCount.textContent = totalItems;
+                cartCount.style.display = totalItems > 0 ? 'flex' : 'none';
+            }
+            if (cartTotal) cartTotal.textContent = total.toFixed(2) + ' L.E';
+        }
+        
+        function removeFromCart(index) {
+            if (index >= 0 && index < cart.length) {
+                cart.splice(index, 1);
+                updateCartInStorage();
+                showNotification('تمت إزالة المنتج من السلة');
+            }
+        }
+        
+        function updateQuantity(index, newQuantity) {
+            if (index >= 0 && index < cart.length && newQuantity > 0) {
+                cart[index].quantity = newQuantity;
+                updateCartInStorage();
+            }
+        }
+        
+        // Close cart when clicking outside
+        document.addEventListener('click', function(event) {
+            const cartIcon = document.querySelector('.cart-icon-container');
+            const cartDropdown = document.getElementById('cartDropdown');
+            
+            if (!cartIcon.contains(event.target) && !cartDropdown.contains(event.target)) {
+                cartDropdown.style.display = 'none';
+            }
+        });
+
+        function checkout() {
+            const combinedCart = [...tshirtDetailsCart, ...customOrderCart];
+            if (combinedCart.length === 0) {
+                alert('سلة التسوق فارغة');
+                return;
+            }
+            const orderSummary = {
+                items: combinedCart,
+                total: combinedCart.reduce((sum, item) => sum + (item.price * item.quantity), 0)
+            };
+            localStorage.setItem('currentOrder', JSON.stringify(orderSummary));
+            window.location.href = 'personaldata.html';
+        }
+        
+        // تهيئة معاينة الصور
+        function initImageGallery() {
+            const mainImage = document.getElementById('mainImage');
+            const thumbnails = document.querySelectorAll('.thumbnail');
+            
+            // تحميل الصورة الرئيسية الأولى
+            if (thumbnails.length > 0) {
+                const firstThumb = thumbnails[0];
+                loadMainImage(firstThumb.src, firstThumb.alt);
+            }
+            
+            // إضافة مستمعات الأحداث للصور المصغرة
+            document.querySelectorAll('.thumbnail-wrapper').forEach((wrapper, index) => {
+                wrapper.addEventListener('click', () => changeImage(wrapper, index));
+            });
+        }
+        
+        // تحميل الصورة الرئيسية مع تأثير التحميل
+        function loadMainImage(src, alt) {
+            const mainImage = document.getElementById('mainImage');
+            const imageLabel = document.getElementById('imageLabel');
+            
+            // إظهار تأثير التحميل
+            mainImage.classList.add('loading');
+            mainImage.alt = alt;
+            
+            // تحميل الصورة
+            const img = new Image();
+            img.onload = function() {
+                mainImage.src = src;
+                mainImage.classList.remove('loading');
+                
+                // تحديث تسمية الصورة
+                const label = document.querySelector(`.thumbnail[src="${src}"]`).parentElement
+                    .querySelector('.thumbnail-label').textContent;
+                imageLabel.textContent = label;
+                
+                // إضافة تأثير التدرج
+                mainImage.style.opacity = 0;
+                setTimeout(() => {
+                    mainImage.style.opacity = 1;
+                }, 50);
+            };
+            
+            img.onerror = function() {
+                mainImage.classList.remove('loading');
+                imageLabel.textContent = 'تعذر تحميل الصورة';
+                console.error('فشل تحميل الصورة:', src);
+            };
+            
+            img.src = src;
+        }
+        
+        // تغيير الصورة الرئيسية
+        function changeImage(wrapper, index) {
+            const thumbnails = document.querySelectorAll('.thumbnail');
+            
+            // إزالة الفئة النشطة من جميع الصور المصغرة
+            thumbnails.forEach(thumb => {
+                thumb.classList.remove('active');
+            });
+            
+            // إضافة الفئة النشطة للصورة المحددة
+            const selectedThumb = wrapper.querySelector('.thumbnail');
+            selectedThumb.classList.add('active');
+            
+            // تحميل الصورة الرئيسية الجديدة
+            loadMainImage(selectedThumb.src, selectedThumb.alt);
+            
+            // تمرير الصورة المصغرة إلى العرض
+            const container = document.querySelector('.thumbnail-container');
+            const wrapperRect = wrapper.getBoundingClientRect();
+            const containerRect = container.getBoundingClientRect();
+            
+            // التمرير التلقائي للعنصر إلى العرض إذا كان غير مرئي
+            if (wrapperRect.left < containerRect.left || wrapperRect.right > containerRect.right) {
+                wrapper.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'nearest',
+                    inline: 'center'
+                });
+            }
+        }
+        
+        // تهيئة المعرض عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            initImageGallery();
+        });
+        
+        // تحديث واجهة المستخدم عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            // تحديث واجهة المستخدم للسلة
+            updateCartUI();
+            
+            // تحديث عداد السلة
+            updateCartCount();
+        });
+
+        // استماع لتغييرات التخزين المحلي من الصفحات الأخرى
+        window.addEventListener('storage', function(event) {
+            if (event.key === 'cart') {
+                cart = JSON.parse(event.newValue || '[]');
+                updateCartUI();
+                updateCartCount();
+            }
+        });
+
+        // تحديث عداد السلة
+        function updateCartCount() {
+            const cartCount = document.getElementById('cartCount');
+            if (cartCount) {
+                const totalItems = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+                cartCount.textContent = totalItems;
+                cartCount.style.display = totalItems > 0 ? 'flex' : 'none';
+            }
+        }
+    </script>
+    
+    <!-- Footer -->
+    <footer style="background-color: #1A1A1A; color: white; padding: 3rem 2rem; margin-top: 3rem;">
+        <div style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+            <!-- About Us Section -->
+            <div class="footer-section">
+                <h3 style="color: #CC5500; margin-bottom: 1.5rem; font-size: 1.5rem;">من نحن</h3>
+                <p style="line-height: 1.6; margin-bottom: 1.5rem;">
+                    متجر PREMIUM هو وجهتك الأولى لشراء التيشيرتات عالية الجودة بأسعار تنافسية. نقدم تشكيلة واسعة من التصاميم العصرية والأنيقة.
+                </p>
+            </div>
+
+            <!-- Contact Information -->
+            <div class="footer-section">
+                <h3 style="color: #CC5500; margin-bottom: 1.5rem; font-size: 1.5rem;">تواصل معنا</h3>
+                <div style="margin-bottom: 1rem;">
+                    <p style="margin: 0.5rem 0;">
+                        <i class="fas fa-phone" style="margin-left: 0.5rem; color: #CC5500;"></i>
+                        <span id="phone-number">+20 123 456 7890</span>
+                    </p>
+                    <p style="margin: 0.5rem 0;">
+                        <i class="fas fa-envelope" style="margin-left: 0.5rem; color: #CC5500;"></i>
+                        <span>info@premium-eg.com</span>
+                    </p>
+                </div>
+                
+                <!-- Social Media Icons -->
+                <div class="social-icons" style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                    <a href="#" class="social-icon" style="color: white; font-size: 1.5rem; transition: color 0.3s ease;">
+                        <i class="fab fa-facebook"></i>
+                    </a>
+                    <a href="#" class="social-icon" style="color: white; font-size: 1.5rem; transition: color 0.3s ease;">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="social-icon" style="color: white; font-size: 1.5rem; transition: color 0.3s ease;">
+                        <i class="fab fa-tiktok"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Copyright -->
+        <div style="text-align: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid #333;">
+            <p style="margin: 0; color: #999;"> 2025 PREMIUM. جميع الحقوق محفوظة</p>
+        </div>
+    </footer>
+
+    <style>
+        .social-icon:hover {
+            color: #CC5500 !important;
+        }
+        
+        @media (max-width: 768px) {
+            .footer-section {
+                text-align: center;
+            }
+            
+            .social-icons {
+                justify-content: center;
+            }
+        }
+    </style>
+</body>
+</html>

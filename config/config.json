@@ -1,0 +1,27 @@
+{
+  "development": {
+    "username": "root",
+    "password": "1234",
+    "database": "premium_tshirts",
+    "host": "127.0.0.1",
+    "dialect": "mysql",
+    "logging": false,
+    "operatorsAliases": false
+  },
+  "test": {
+    "username": "root",
+    "password": "1234",
+    "database": "premium_tshirts_test",
+    "host": "127.0.0.1",
+    "dialect": "mysql",
+    "logging": false
+  },
+  "production": {
+    "username": "root",
+    "password": "1234",
+    "database": "premium_tshirts_prod",
+    "host": "127.0.0.1",
+    "dialect": "mysql",
+    "logging": false
+  }
+}

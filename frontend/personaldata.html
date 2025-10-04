@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PREMIUM - بيانات العميل</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #CC5500;
+            --dark-color: #1A1A1A;
+            --light-gray: #f5f5f5;
+            --border-color: #e0e0e0;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        body {
+            background: #fff;
+            color: var(--dark-color);
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 80px auto 40px;
+            padding: 0 20px;
+        }
+        
+        .page-title {
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--dark-color);
+            font-size: 2rem;
+        }
+        
+        .checkout-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        .form-section, .order-summary {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .section-title {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary-color);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            width: 100%;
+        }
+        
+        .btn:hover {
+            background: #b34a00;
+            transform: translateY(-2px);
+        }
+        
+        .order-summary {
+            background: var(--light-gray);
+            padding: 25px;
+            border-radius: 8px;
+            height: fit-content;
+        }
+        
+        .order-items {
+            margin-bottom: 20px;
+        }
+        
+        .order-item {
+            display: flex;
+            flex-direction: column;
+            padding: 10px 0;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .order-item-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .order-item-details {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .order-item-info {
+            flex: 1;
+        }
+        
+        .order-item-images {
+            flex: 1;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .order-item-image {
+            max-width: 100px;
+            max-height: 100px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        
+        .order-item-actions {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            margin-top: 15px;
+            padding-top: 10px;
+            border-top: 1px solid #eee;
+        }
+        
+        .remove-item-btn {
+            background: #ff4444;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 6px 12px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+        
+        .remove-item-btn:hover {
+            background: #cc0000;
+        }
+        
+        .order-subtotal {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 2px solid #ddd;
+        }
+        
+        .delivery-fee {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-top: 10px;
+        }
+        
+        .order-total {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-top: 10px;
+            padding-top: 15px;
+            border-top: 2px solid #ddd;
+        }
+        
+        .confirmation-modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.6);
+        }
+        
+        .modal-content {
+            background-color: #fff;
+            margin: 15% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%;
+            max-width: 400px;
+            text-align: center;
+            border-radius: 8px;
+        }
+        
+        .modal-actions {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .modal-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .modal-btn.confirm {
+            background: #ff4444;
+            color: white;
+        }
+        
+        .modal-btn.cancel {
+            background: #aaa;
+            color: white;
+        }
+        
+        .product-color {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .color-swatch {
+            display: inline-block;
+            width: 15px;
+            height: 15px;
+            border: 1px solid #ddd;
+            vertical-align: middle;
+        }
+        
+        @media (max-width: 768px) {
+            .checkout-container {
+                flex-direction: column;
+            }
+            
+            .form-section, .order-summary {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="page-title">إتمام الطلب</h1>
+        
+        <div class="checkout-container">
+            <div class="form-section">
+                <h2 class="section-title">بيانات العميل</h2>
+                <form id="checkoutForm">
+                    <div class="form-group">
+                        <label for="fullName">الاسم بالكامل</label>
+                        <input type="text" id="fullName" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">رقم الهاتف الأساسي</label>
+                        <input type="tel" id="phone" class="form-control" required 
+                               pattern="01\d{9}" 
+                               title="يجب أن يبدأ الرقم بـ 01 ويتكون من 11 رقماً">
+                        <small class="error-message" id="phoneError" style="color: red; display: none;"></small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone2">رقم هاتف آخر (إضافي)</label>
+                        <input type="tel" id="phone2" class="form-control" required
+                               pattern="01\d{9}"
+                               title="يجب أن يبدأ الرقم بـ 01 ويتكون من 11 رقماً">
+                        <small class="error-message" id="phone2Error" style="color: red; display: none;"></small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">البريد الإلكتروني (اختياري)</label>
+                        <input type="email" id="email" class="form-control">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="address">العنوان بالتفصيل</label>
+                        <textarea id="address" class="form-control" rows="3" required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="city">المدينة</label>
+                        <input type="text" id="city" class="form-control" required>
+                    </div>
+                    
+                    <button type="submit" id="submitOrder" class="btn">تأكيد الطلب</button>
+                </form>
+            </div>
+            
+            <div class="order-summary">
+                <h2 class="section-title">ملخص الطلب</h2>
+                <div class="order-items" id="orderItems">
+                    <!-- Order items will be dynamically added here -->
+                </div>
+                <div class="order-subtotal">
+                    <span>المجموع الفرعي:</span>
+                    <span id="orderSubtotal">0 L.E</span>
+                </div>
+                <div class="delivery-fee">
+                    <span>رسوم التوصيل:</span>
+                    <span>49 L.E</span>
+                </div>
+                <div class="order-total">
+                    <span>المجموع الكلي:</span>
+                    <span id="orderTotal">49 L.E</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmModal" class="confirmation-modal">
+        <div class="modal-content">
+            <h3 class="mb-3">تأكيد الحذف</h3>
+            <p class="mb-3">هل أنت متأكد من حذف هذا المنتج؟</p>
+            <div id="modalProductInfo" class="mb-3">
+                <img id="modalProductImage" class="order-item-image" src="" alt="صورة المنتج">
+                <div id="modalProductName" class="order-item-title"></div>
+            </div>
+            <div class="modal-actions">
+                <button id="confirmDeleteBtn" class="modal-btn confirm">نعم, حذف</button>
+                <button id="cancelDeleteBtn" class="modal-btn cancel">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const orderItems = document.getElementById('orderItems');
+            const orderSubtotal = document.getElementById('orderSubtotal');
+            const orderTotal = document.getElementById('orderTotal');
+            const phoneInput = document.getElementById('phone');
+            const phone2Input = document.getElementById('phone2');
+            const confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
+            const cancelDeleteBtn = document.getElementById('cancelDeleteBtn');
+            const confirmModal = document.getElementById('confirmModal');
+            const modalProductImage = document.getElementById('modalProductImage');
+            const modalProductName = document.getElementById('modalProductName');
+            
+            let currentCart = [];
+            let itemIndexToDelete = -1;
+
+            // Load cart data from localStorage
+            function loadCartData() {
+                const tshirtCart = localStorage.getItem('tshirtDetailsCart');
+                const customCart = localStorage.getItem('customOrderCart');
+                
+                const tshirtItems = tshirtCart ? JSON.parse(tshirtCart) : [];
+                const customItems = customCart ? JSON.parse(customCart) : [];
+                
+                // Combine both cart types
+                return [...tshirtItems, ...customItems];
+            }
+
+            // Function to display order summary
+            function displayOrderSummary() {
+                currentCart = loadCartData();
+                let itemsHTML = '';
+                let total = 0;
+
+                currentCart.forEach((item, index) => {
+                    const itemTotal = (item.price || 0) * (item.quantity || 1);
+                    total += itemTotal;
+                    
+                    itemsHTML += `
+                        <div class="order-item">
+                            <p class="order-item-title">
+                                ${item.title || 'تيشرت مخصص'}
+                            </p>
+                            <div class="order-item-details">
+                                <div class="order-item-info">
+                                    ${item.size ? `<p><strong>المقاس:</strong> ${item.size}</p>` : ''}
+                                    ${item.color ? `
+                                    <div class="product-color">
+                                        <strong>اللون:</strong>
+                                        <span class="color-swatch" style="background-color: ${item.color};"></span>
+                                        <span>${item.color.toUpperCase()}</span>
+                                    </div>` : ''}
+                                    ${item.style ? `<p><strong>الاستايل:</strong> ${item.style === 'slim' ? 'SLIM FIT' : 'OVER SIZE'}</p>` : ''}
+                                    ${item.season ? `<p><strong>النوع:</strong> ${item.season === 'summer' ? 'صيفي' : 'شتوي'}</p>` : ''}
+                                    <p><strong>الكمية:</strong> ${item.quantity || 1}</p>
+                                    <p><strong>السعر:</strong> ${item.price} L.E</p>
+                                </div>
+                                <div class="order-item-images">
+                                    ${item.image ? 
+                                        `<img src="${item.image}" alt="${item.title || 'تيشرت'}" class="order-item-image">` : 
+                                        `${item.frontImage ? 
+                                            `<div>
+                                                <div class="text-muted mb-1">أمامي</div>
+                                                <img src="${item.frontImage}" alt="تصميم أمامي" class="order-item-image">
+                                            </div>` : ''
+                                        }
+                                        ${item.backImage ? 
+                                            `<div>
+                                                <div class="text-muted mb-1">خلفي</div>
+                                                <img src="${item.backImage}" alt="تصميم خلفي" class="order-item-image">
+                                            </div>` : ''
+                                        }`
+                                    }
+                                </div>
+                            </div>
+                            <div class="order-item-actions">
+                                <button onclick="removeItemFromOrder(${index})" class="remove-item-btn">
+                                    <i class="fas fa-trash"></i> حذف
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                orderItems.innerHTML = itemsHTML;
+                orderSubtotal.textContent = total.toFixed(2) + ' L.E';
+                orderTotal.textContent = (total + 49).toFixed(2) + ' L.E';
+            }
+
+            // Function to open the confirmation modal
+            window.removeItemFromOrder = function(index) {
+                itemIndexToDelete = index;
+                const item = currentCart[index];
+                
+                modalProductName.textContent = item.title || 'تيشرت مخصص';
+                modalProductImage.src = item.image || item.frontImage || '';
+                modalProductImage.style.display = item.image || item.frontImage ? 'block' : 'none';
+                
+                confirmModal.style.display = 'block';
+            }
+
+            // Function to close the modal
+            function closeModal() {
+                confirmModal.style.display = 'none';
+                itemIndexToDelete = -1;
+            }
+
+            // Event listener for closing the modal
+            cancelDeleteBtn.addEventListener('click', closeModal);
+
+            // Event listener for confirming deletion
+            confirmDeleteBtn.addEventListener('click', function() {
+                if (itemIndexToDelete > -1) {
+                    // Get the item to be removed
+                    const itemToRemove = currentCart[itemIndexToDelete];
+                    
+                    // Remove from the appropriate cart in localStorage
+                    if (itemToRemove.type === 'custom') {
+                        let customCart = JSON.parse(localStorage.getItem('customOrderCart')) || [];
+                        customCart = customCart.filter(item => item.id !== itemToRemove.id);
+                        localStorage.setItem('customOrderCart', JSON.stringify(customCart));
+                    } else {
+                        let tshirtCart = JSON.parse(localStorage.getItem('tshirtDetailsCart')) || [];
+                        tshirtCart = tshirtCart.filter(item => item.id !== itemToRemove.id);
+                        localStorage.setItem('tshirtDetailsCart', JSON.stringify(tshirtCart));
+                    }
+                    
+                    // Update the display
+                    displayOrderSummary();
+                    closeModal();
+                }
+            });
+
+            // Close modal when clicking outside of it
+            window.addEventListener('click', function(event) {
+                if (event.target === confirmModal) {
+                    closeModal();
+                }
+            });
+
+            // Phone number validation
+            function validatePhones() {
+                const phone1 = document.getElementById('phone').value;
+                const phone2 = document.getElementById('phone2').value;
+                const phoneError = document.getElementById('phoneError');
+                const phone2Error = document.getElementById('phone2Error');
+                let isValid = true;
+
+                // Reset previous errors
+                phoneError.style.display = 'none';
+                phone2Error.style.display = 'none';
+
+                // Validate first phone
+                if (!/^01\d{9}$/.test(phone1)) {
+                    phoneError.textContent = 'يجب أن يبدأ الرقم بـ 01 ويتكون من 11 رقماً';
+                    phoneError.style.display = 'block';
+                    isValid = false;
+                }
+
+                // Validate second phone
+                if (!/^01\d{9}$/.test(phone2)) {
+                    phone2Error.textContent = 'يجب أن يبدأ الرقم بـ 01 ويتكون من 11 رقماً';
+                    phone2Error.style.display = 'block';
+                    isValid = false;
+                }
+
+                // Check if both numbers are the same
+                if (phone1 && phone2 && phone1 === phone2) {
+                    phone2Error.textContent = 'يجب أن يكون الرقم الثاني مختلفاً عن الرقم الأساسي';
+                    phone2Error.style.display = 'block';
+                    isValid = false;
+                }
+
+                return isValid;
+            }
+
+            // Form submission
+            document.getElementById('checkoutForm').addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                if (!validatePhones()) {
+                    return;
+                }
+
+                const submitBtn = document.getElementById('submitOrder');
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'جاري معالجة الطلب...';
+
+                try {
+                    // Collect form data
+                    const formData = {
+                        fullName: document.getElementById('fullName').value,
+                        email: document.getElementById('email').value,
+                        phone: document.getElementById('phone').value,
+                        phone2: document.getElementById('phone2').value || null,
+                        address: document.getElementById('address').value,
+                        city: document.getElementById('city').value,
+                        area: document.getElementById('area').value,
+                        notes: document.getElementById('notes').value || '',
+                        items: currentCart.map(item => ({
+                            id: item.id || null,
+                            name: item.name,
+                            price: item.price,
+                            quantity: item.quantity || 1,
+                            size: item.size,
+                            color: item.color,
+                            style: item.style,
+                            frontImage: item.frontImage,
+                            backImage: item.backImage || null,
+                            isCustom: item.isCustom || false
+                        })),
+                        totalAmount: currentCart.reduce((sum, item) => sum + (item.price * (item.quantity || 1)), 0)
+                    };
+
+                    // Send order to backend
+                    const response = await fetch('/api/guest/orders', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(formData)
+                    });
+
+                    const data = await response.json();
+
+                    if (!response.ok) {
+                        throw new Error(data.message || 'حدث خطأ أثناء معالجة الطلب');
+                    }
+
+                    // Show success message with order number
+                    alert(`تم استلام طلبك بنجاح! رقم الطلب: ${data.data.orderNumber}`);
+                    
+                    // Clear all carts after successful submission
+                    localStorage.removeItem('tshirtDetailsCart');
+                    localStorage.removeItem('customOrderCart');
+                    
+                    // Redirect to home page
+                    window.location.href = 'index.html';
+
+                } catch (error) {
+                    console.error('Error submitting order:', error);
+                    alert(error.message || 'حدث خطأ أثناء معالجة الطلب. يرجى المحاولة مرة أخرى.');
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'تأكيد الطلب';
+                }
+            });
+
+            // Add input validation for phone fields
+            document.getElementById('phone').addEventListener('input', validatePhones);
+            document.getElementById('phone2').addEventListener('input', validatePhones);
+
+            // Initialize the page
+            displayOrderSummary();
+        });
+    </script>
+</body>
+</html>

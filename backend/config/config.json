@@ -1,0 +1,35 @@
+{
+  "development": {
+    "username": "root",
+    "password": "St#rong2025",
+    "database": "premium_tshirts",
+    "host": "127.0.0.1",
+    "port": 3306,
+    "dialect": "mysql",
+    "charset": "utf8mb4",
+    "collate": "utf8mb4_unicode_ci",
+    "timezone": "+02:00"
+  },
+  "test": {
+    "username": "root",
+    "password": "St#rong2025",
+    "database": "premium_tshirts_test",
+    "host": "127.0.0.1",
+    "port": 3306,
+    "dialect": "mysql",
+    "charset": "utf8mb4",
+    "collate": "utf8mb4_unicode_ci",
+    "timezone": "+02:00"
+  },
+  "production": {
+    "username": "root",
+    "password": "St#rong2025",
+    "database": "premium_tshirts_prod",
+    "host": "127.0.0.1",
+    "port": 3306,
+    "dialect": "mysql",
+    "charset": "utf8mb4",
+    "collate": "utf8mb4_unicode_ci",
+    "timezone": "+02:00"
+  }
+}

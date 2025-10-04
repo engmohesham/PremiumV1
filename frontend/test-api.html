@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار الاتصال بالخادم</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            text-align: center;
+            background-color: #f5f5f5;
+        }
+        button {
+            padding: 12px 24px;
+            font-size: 16px;
+            margin: 10px;
+            cursor: pointer;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        #result {
+            margin: 20px auto;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            min-height: 100px;
+            text-align: right;
+            direction: rtl;
+            background-color: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            max-width: 90%;
+            overflow-x: auto;
+        }
+        .success {
+            color: #4CAF50;
+            font-weight: bold;
+        }
+        .error {
+            color: #f44336;
+            font-weight: bold;
+        }
+        .loading {
+            color: #2196F3;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <h1>اختبار اتصال الواجهة الأمامية مع الخلفية</h1>
+    
+    <div>
+        <button onclick="testConnection()">اختبار الاتصال</button>
+        <button onclick="getProducts()">جلب المنتجات</button>
+        <button onclick="createTestProduct()">إنشاء منتج تجريبي</button>
+    </div>
+    
+    <div id="result">ستظهر النتائج هنا...</div>
+
+    <script>
+        const API_BASE_URL = 'http://localhost:3000/api';
+        const resultDiv = document.getElementById('result');
+
+        function showLoading(message = 'جاري التحميل...') {
+            resultDiv.innerHTML = `<div class="loading">${message}</div>`;
+        }
+
+        function showResult(message, isError = false) {
+            const className = isError ? 'error' : 'success';
+            resultDiv.innerHTML = `<div class="${className}">${message}</div>`;
+            console.log(isError ? '❌ خطأ:' : '✅ نجاح:', message);
+        }
+
+        function showJsonResult(data) {
+            resultDiv.innerHTML = `<pre>${JSON.stringify(data, null, 2)}</pre>`;
+            console.log('📦 النتيجة:', data);
+        }
+
+        async function testConnection() {
+            showLoading('جاري اختبار الاتصال بالخادم...');
+            try {
+                const response = await fetch(API_BASE_URL, {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`خطأ في الاستجابة: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                showResult('✅ تم الاتصال بالخادم بنجاح!');
+                showJsonResult(data);
+            } catch (error) {
+                showResult(`❌ فشل الاتصال بالخادم: ${error.message}`, true);
+            }
+        }
+
+        async function getProducts() {
+            showLoading('جاري جلب قائمة المنتجات...');
+            try {
+                const response = await fetch(`${API_BASE_URL}/products`, {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`خطأ في جلب المنتجات: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                showResult('✅ تم جلب المنتجات بنجاح');
+                showJsonResult(data);
+            } catch (error) {
+                showResult(`❌ فشل جلب المنتجات: ${error.message}`, true);
+            }
+        }
+
+        async function createTestProduct() {
+            showLoading('جاري إنشاء منتج تجريبي...');
+            
+            const testProduct = {
+                name: 'منتج تجريبي ' + new Date().getTime(),
+                description: 'هذا منتج تجريبي للاختبار',
+                price: 99.99,
+                stock: 10,
+                category: 'اختبار'
+            };
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/products`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(testProduct)
+                });
+                
+                if (!response.ok) {
+                    const errorData = await response.json().catch(() => ({}));
+                    throw new Error(errorData.message || `خطأ في إنشاء المنتج: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                showResult('✅ تم إنشاء المنتج بنجاح');
+                showJsonResult(data);
+            } catch (error) {
+                showResult(`❌ فشل إنشاء المنتج: ${error.message}`, true);
+            }
+        }
+    </script>
+</body>
+</html>
